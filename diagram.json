@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "author": "Adrian",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-pi-pico-w", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": 150,
+      "left": -121,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": 102,
+      "left": -121,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 160, "left": 160, "attrs": {} },
+    { "type": "wokwi-analog-joystick", "id": "joy", "top": -160, "left": 160, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -220,
+      "left": -150,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "pico:GP4", "lcd:SDA", "orange", [] ],
+    [ "pico:GP5", "lcd:SCL", "yellow", [] ],
+    [ "pico:3V3", "lcd:VCC", "red", [] ],
+    [ "pico:GND.1", "lcd:GND", "black", [] ],
+    [ "pico:GP26", "joy:VERT", "blue", [] ],
+    [ "pico:3V3", "joy:VCC", "red", [] ],
+    [ "pico:GND.2", "joy:GND", "black", [] ],
+    [ "pico:GP21", "bz1:1", "purple", [] ],
+    [ "pico:GND.3", "bz1:2", "black", [] ],
+    [ "pico:GP13", "led_red:A", "red", [] ],
+    [ "pico:GND.4", "led_red:K", "black", [] ],
+    [ "pico:GP12", "led_green:A", "green", [] ],
+    [ "pico:GND.5", "led_green:K", "black", [] ]
+  ],
+  "dependencies": {}
+}
